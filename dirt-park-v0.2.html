@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>泥土公园</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'Helvetica Neue', 'PingFang SC', sans-serif;
+            font-weight: 200;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f7f4f0;
+            color: #2d2a24;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            background: #fcfaf7;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 28px 100px;
+        }
+
+        .page {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 8px;
+        }
+
+        .logo-svg path,
+        .logo-svg circle {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== 登录页 ===== */
+        #loginPage {
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding-top: 40px;
+            min-height: 100vh;
+        }
+
+        #loginPage .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        #loginPage .logo-text {
+            font-size: 24px;
+            font-weight: 200;
+            letter-spacing: 10px;
+            color: #2d2a24;
+            margin-top: 2px;
+        }
+
+        #loginPage .logo-sub {
+            font-size: 8px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: #c5b8a8;
+            text-transform: lowercase;
+            margin-top: 4px;
+        }
+
+        #loginPage .divider {
+            width: 16px;
+            height: 1px;
+            background: #e5ddd6;
+            margin: 0 auto 32px;
+        }
+
+        #loginPage .slogan {
+            font-size: 15px;
+            font-weight: 200;
+            color: #b5a89a;
+            line-height: 2;
+            letter-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        #loginPage .slogan em {
+            font-style: normal;
+            color: #2d2a24;
+            font-weight: 300;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 8px;
+            font-weight: 200;
+            color: #c5b8a8;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            text-transform: lowercase;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid #e5ddd6;
+            font-size: 15px;
+            font-weight: 200;
+            background: transparent;
+            color: #2d2a24;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .input-row input:focus {
+            border-bottom-color: #b5a89a;
+        }
+
+        .input-row input::placeholder {
+            color: #d5cbc2;
+            font-weight: 200;
+        }
+
+        .btn-code {
+            padding: 8px 14px;
+            background: transparent;
+            border: 1px solid #e5ddd6;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 200;
+            letter-spacing: 1px;
+            color: #b5a89a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            min-width: 70px;
+            flex-shrink: 0;
+        }
+
+        .btn-code:hover {
+            border-color: #b5a89a;
+            color: #5a4e44;
+        }
+
+        .btn-code:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            margin-top: 18px;
+            background: #2d2a24;
+            border: none;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 200;
+            letter-spacing: 6px;
+            color: #fcfaf7;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1f1c18;
+        }
+
+        .login-tip {
+            margin-top: 24px;
+            font-size: 8px;
+            font-weight: 200;
+            color: #c5b8a8;
+            letter-spacing: 1px;
+        }
+
+        .login-tip span {
+            color: #b5a89a;
+        }
+
+        /* ===== 年轮页顶部 ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0 16px 0;
+            border-bottom: 1px solid #eeebe6;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .top-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-bar .logo-small {
+            width: 28px;
+            height: 28px;
+        }
+
+        .top-bar .title {
+            font-size: 13px;
+            font-weight: 200;
+            letter-spacing: 5px;
+            color: #5a4e44;
+        }
+
+        .top-bar .actions button {
+            background: transparent;
+            border: 1px solid #eeebe6;
+            border-radius: 30px;
+            padding: 4px 10px;
+            cursor: pointer;
+            opacity: 0.4;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .top-bar .actions button:hover {
+            opacity: 1;
+        }
+
+        .top-bar .actions button svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: #5a4e44;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 6px 0 16px 0;
+            border-bottom: 1px solid #eeebe6;
+            margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .stats .stat-item {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .stats .stat-item .num {
+            font-size: 14px;
+            font-weight: 200;
+            color: #2d2a24;
+        }
+
+        .stats .stat-item .label {
+            font-size: 8px;
+            font-weight: 200;
+            color: #c5b8a8;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+        }
+
+        /* ===== 日历 ===== */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 6px 0 12px 0;
+            border-bottom: 1px solid #eeebe6;
+            margin-bottom: 14px;
+        }
+
+        .calendar-header .year {
+            font-size: 18px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: #2d2a24;
+        }
+
+        .calendar-header .month {
+            font-size: 12px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: #b5a89a;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav button:hover {
+            opacity: 1;
+        }
+
+        .calendar-nav button svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: #4a4038;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .week-row {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            padding: 4px 0 8px 0;
+        }
+
+        .week-row .week-day {
+            font-size: 8px;
+            font-weight: 200;
+            letter-spacing: 1px;
+            color: #c5b8a8;
+            text-transform: uppercase;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            padding: 2px 0;
+        }
+
+        .day-cell {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 200;
+            color: #2d2a24;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+            min-height: 36px;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .day-cell:hover {
+            background: #f0ede8;
+        }
+
+        .day-cell.empty {
+            cursor: default;
+            color: transparent;
+        }
+        .day-cell.empty:hover {
+            background: transparent;
+        }
+
+        .day-cell.other-month {
+            color: #d5cbc2;
+        }
+
+        .day-cell.today {
+            border-color: #ddd8d0;
+        }
+
+        .day-cell .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            margin-top: 2px;
+            background: #c5b8a8;
+        }
+
+        .day-cell .dot.multiple {
+            width: 6px;
+            height: 6px;
+            background: #b5a89a;
+        }
+
+        .day-cell.has-memory .day-number {
+            font-weight: 300;
+        }
+
+        .day-cell .festival-label {
+            font-size: 5px;
+            color: #c5b8a8;
+            letter-spacing: 0.3px;
+            margin-top: 1px;
+            line-height: 1;
+            font-weight: 200;
+        }
+
+        .day-cell.selected {
+            background: #f0ede8;
+            border-color: #ddd8d0;
+        }
+
+        .calendar-footer {
+            display: flex;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 12px 0 4px 0;
+            border-top: 1px solid #eeebe6;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .calendar-footer .note {
+            font-size: 8px;
+            font-weight: 200;
+            color: #c5b8a8;
+            letter-spacing: 1px;
+        }
+
+        .calendar-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #c5b8a8;
+        }
+
+        .calendar-empty .icon {
+            font-size: 28px;
+            opacity: 0.2;
+            margin-bottom: 6px;
+        }
+
+        .calendar-empty p {
+            font-size: 13px;
+            font-weight: 200;
+            line-height: 2;
+            letter-spacing: 1px;
+            color: #b5a89a;
+        }
+
+        .calendar-empty .sub {
+            font-size: 9px;
+            color: #d5cbc2;
+            letter-spacing: 1px;
+        }
+
+        .day-detail-popup {
+            display: none;
+            margin-top: 14px;
+            padding: 16px 18px;
+            background: #f7f4f0;
+            border-radius: 4px;
+            border-left: 2px solid #ddd8d0;
+        }
+
+        .day-detail-popup.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .day-detail-popup .popup-date {
+            font-size: 9px;
+            font-weight: 200;
+            color: #b5a89a;
+            letter-spacing: 1px;
+        }
+
+        .day-detail-popup .popup-content {
+            font-size: 13px;
+            font-weight: 200;
+            line-height: 1.8;
+            color: #2d2a24;
+            margin-top: 4px;
+        }
+
+        .day-detail-popup .popup-content .source-tag {
+            font-size: 7px;
+            color: #c5b8a8;
+            background: #eeebe6;
+            padding: 1px 10px;
+            border-radius: 10px;
+            margin-left: 4px;
+            display: inline-block;
+        }
+
+        .day-detail-popup .popup-images {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .day-detail-popup .popup-images img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid #eeebe6;
+        }
+
+        .day-detail-popup .popup-close {
+            margin-top: 8px;
+            font-size: 9px;
+            color: #c5b8a8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            padding: 2px 0;
+        }
+
+        .day-detail-popup .popup-close:hover {
+            color: #5a4e44;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 420px;
+            background: #fcfaf7;
+            border-top: 1px solid #eeebe6;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 14px;
+            z-index: 100;
+        }
+
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: none;
+            border: none;
+            font-size: 7px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: #c5b8a8;
+            cursor: pointer;
+            padding: 4px 16px;
+            font-family: inherit;
+            transition: all 0.2s;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .bottom-nav .nav-item .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+
+        .bottom-nav .nav-item .icon svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.2s;
+        }
+
+        .bottom-nav .nav-item.active {
+            color: #2d2a24;
+        }
+
+        .bottom-nav .nav-item .badge {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #c5b8a8;
+        }
+
+        /* ===== 发布弹窗 ===== */
+        #publishOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44,42,38,0.08);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        #publishOverlay.active { display: flex; }
+
+        .publish-sheet {
+            background: #fcfaf7;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px 20px 0 0;
+            padding: 18px 24px 32px;
+            max-height: 80vh;
+            animation: slideUp 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid #eeebe6;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .publish-sheet .handle {
+            width: 28px;
+            height: 3px;
+            background: #ddd8d0;
+            border-radius: 2px;
+            margin: 0 auto 12px;
+        }
+
+        .publish-sheet .sheet-title {
+            font-size: 13px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+            color: #2d2a24;
+        }
+
+        .publish-sheet .type-selector {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .publish-sheet .type-selector button {
+            padding: 3px 12px;
+            border: 1px solid #eeebe6;
+            border-radius: 20px;
+            background: transparent;
+            font-size: 9px;
+            font-weight: 200;
+            letter-spacing: 1px;
+            color: #b5a89a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .publish-sheet .type-selector button.active {
+            border-color: #b5a89a;
+            color: #2d2a24;
+            background: #f7f4f0;
+        }
+
+        .publish-sheet textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 14px;
+            border: 1px solid #eeebe6;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 200;
+            font-family: inherit;
+            background: #fcfaf7;
+            color: #2d2a24;
+            resize: vertical;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .publish-sheet textarea:focus {
+            border-color: #c5b8a8;
+            background: #ffffff;
+        }
+
+        .publish-sheet textarea::placeholder {
+            color: #d5cbc2;
+            font-weight: 200;
+        }
+
+        .publish-sheet .image-preview {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .publish-sheet .image-preview img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid #eeebe6;
+        }
+
+        .publish-sheet .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .publish-sheet .actions .btn-upload {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid #eeebe6;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 200;
+            color: #b5a89a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .publish-sheet .actions .btn-upload:hover {
+            border-color: #c5b8a8;
+            color: #5a4e44;
+        }
+
+        .publish-sheet .actions .btn-submit {
+            flex: 1;
+            padding: 6px 12px;
+            background: #2d2a24;
+            border: none;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: #fcfaf7;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .publish-sheet .actions .btn-submit:hover {
+            background: #1f1c18;
+        }
+
+        .publish-sheet .actions .btn-close-publish {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid #eeebe6;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 200;
+            color: #c5b8a8;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .publish-sheet .actions .btn-close-publish:hover {
+            border-color: #c5b8a8;
+            color: #5a4e44;
+        }
+
+        /* ===== 导入页 ===== */
+        #importPage .page-title {
+            font-size: 13px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            margin-bottom: 4px;
+            color: #2d2a24;
+        }
+
+        #importPage .page-desc {
+            font-size: 10px;
+            font-weight: 200;
+            color: #b5a89a;
+            line-height: 1.8;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .import-platform-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 14px;
+        }
+
+        .import-platform-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border: 1px solid #eeebe6;
+            border-radius: 4px;
+            background: #fcfaf7;
+        }
+
+        .import-platform-item .left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .import-platform-item .left .emoji { font-size: 14px; }
+        .import-platform-item .left .name { font-size: 11px; font-weight: 200; color: #2d2a24; letter-spacing: 1px; }
+        .import-platform-item .left .status { font-size: 7px; font-weight: 200; color: #c5b8a8; letter-spacing: 1px; }
+
+        .import-platform-item .btn-import {
+            padding: 2px 12px;
+            border: 1px solid #eeebe6;
+            border-radius: 20px;
+            background: transparent;
+            font-size: 8px;
+            font-weight: 200;
+            color: #b5a89a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .import-platform-item .btn-import:hover {
+            border-color: #c5b8a8;
+            color: #4a4038;
+        }
+
+        .import-upload-area {
+            border: 1px dashed #eeebe6;
+            border-radius: 4px;
+            padding: 18px;
+            text-align: center;
+            background: #fcfaf7;
+        }
+
+        .import-upload-area .icon { font-size: 24px; opacity: 0.2; }
+        .import-upload-area p { font-size: 10px; font-weight: 200; color: #b5a89a; margin-top: 4px; letter-spacing: 1px; }
+        .import-upload-area .sub { font-size: 7px; color: #d5cbc2; letter-spacing: 1px; }
+
+        .import-upload-area .btn-choose-file {
+            margin-top: 6px;
+            padding: 4px 16px;
+            border: 1px solid #eeebe6;
+            border-radius: 30px;
+            background: transparent;
+            font-size: 10px;
+            font-weight: 200;
+            color: #5a4e44;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .import-upload-area .btn-choose-file:hover {
+            background: #f0ede8;
+        }
+
+        .import-upload-area input[type="file"] { display: none; }
+
+        /* ===== V0.2 本地存储增强 ===== */
+        .publish-date-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 10px;
+        }
+        .publish-date-row label {
+            font-size: 8px;
+            color: #c5b8a8;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+        .publish-date-row input {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #eeebe6;
+            background: transparent;
+            color: #5a4e44;
+            font-size: 11px;
+            font-weight: 200;
+            padding: 5px 0;
+            outline: none;
+            font-family: inherit;
+        }
+        .memory-actions { display:flex; gap:12px; margin-top:6px; }
+        .memory-actions button {
+            background:transparent; border:none; padding:0; cursor:pointer;
+            color:#c5b8a8; font-size:8px; letter-spacing:1px; font-family:inherit;
+        }
+        .memory-actions button:hover { color:#5a4e44; }
+        .backup-actions { display:flex; gap:8px; margin-top:10px; }
+        .backup-actions button {
+            flex:1; padding:6px 10px; border:1px solid #eeebe6; border-radius:30px;
+            background:transparent; font-size:9px; font-weight:200; color:#7b6e62;
+            cursor:pointer; font-family:inherit; letter-spacing:1px;
+        }
+        .backup-note { margin-top:7px; font-size:7px; color:#d5cbc2; line-height:1.7; letter-spacing:.5px; }
+
+        .hidden { display: none !important; }
+
+        .page-footer {
+            position: fixed;
+            bottom: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 7px;
+            letter-spacing: 2px;
+            color: #ddd8d0;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            padding: 0 28px;
+            font-weight: 200;
+        }
+
+        @media (max-width: 420px) {
+            .container { max-width: 100%; padding: 24px 20px 90px; }
+            .bottom-nav { max-width: 100%; }
+            .publish-sheet { padding: 14px 16px 24px; }
+            .day-cell { min-height: 34px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ============================================================
+    登录页 · 泥土公园
+    ============================================================ -->
+    <div class="page active" id="loginPage">
+        <div class="logo-wrapper">
+            <svg class="logo-svg" viewBox="0 0 64 64" fill="none">
+                <path d="M10 42 Q20 34 32 36 Q44 38 54 42" stroke="#c5b5a0" stroke-width="2.5" />
+                <path d="M8 42 Q20 36 32 38 Q44 40 56 42" stroke="#c5b5a0" stroke-width="1.5" opacity="0.4" />
+                <path d="M32 36 L30 22" stroke="#8a7a6a" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M32 36 L34 23" stroke="#8a7a6a" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+                <path d="M22 22 Q18 16 24 12 Q28 8 32 12 Q36 8 40 12 Q44 16 42 22" stroke="#9db5a0" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M24 26 Q20 20 26 16 Q28 12 32 14 Q36 12 40 16 Q44 20 38 26" stroke="#9db5a0" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+                <path d="M28 20 Q30 14 36 14 Q40 16 36 20" stroke="#9db5a0" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                <circle cx="26" cy="14" r="1.5" fill="#b5c8a8" opacity="0.5" />
+                <circle cx="38" cy="14" r="1.5" fill="#b5c8a8" opacity="0.5" />
+                <circle cx="32" cy="12" r="1.5" fill="#b5c8a8" opacity="0.4" />
+            </svg>
+            <div class="logo-text">泥土公园</div>
+            <div class="logo-sub">a place to grow</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="slogan">
+            泥土之上<br />
+            <em>万物生长</em>
+        </div>
+
+        <div class="input-group">
+            <label>phone</label>
+            <div class="input-row">
+                <input type="tel" id="phoneInput" placeholder="请输入手机号" maxlength="11" />
+            </div>
+        </div>
+        <div class="input-group">
+            <label>code</label>
+            <div class="input-row">
+                <input type="text" id="codeInput" placeholder="请输入验证码" maxlength="6" />
+                <button class="btn-code" id="getCodeBtn">获取验证码</button>
+            </div>
+        </div>
+        <button class="btn-primary" id="loginBtn">进入</button>
+        <div class="login-tip">内测阶段 · 验证码统一为 <span>123456</span></div>
+    </div>
+
+    <!-- ============================================================
+    年轮 · 日历
+    ============================================================ -->
+    <div class="page" id="narrativePage">
+        <div class="top-bar">
+            <div class="left">
+                <svg class="logo-small" viewBox="0 0 64 64" fill="none">
+                    <path d="M20 42 Q28 36 32 38 Q40 40 46 42" stroke="#c5b5a0" stroke-width="2.5" />
+                    <path d="M32 38 L30 28" stroke="#8a7a6a" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M28 32 Q24 28 28 24 Q32 20 36 24 Q40 28 36 32" stroke="#9db5a0" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <span class="title">年轮</span>
+            </div>
+            <div class="actions">
+                <button id="goToImportFromNarrative" title="导入数据">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 16v4a2 2 0 002 2h12a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="stats" id="calendarStats">
+            <div class="stat-item">
+                <span class="num" id="statTotal">0</span>
+                <span class="label">days</span>
+            </div>
+            <div class="stat-item">
+                <span class="num" id="statYears">0</span>
+                <span class="label">years</span>
+            </div>
+            <div class="stat-item">
+                <span class="num" id="statMonths">0</span>
+                <span class="label">months</span>
+            </div>
+        </div>
+
+        <div id="calendarContainer"></div>
+
+        <div class="day-detail-popup" id="dayDetailPopup">
+            <div class="popup-date" id="popupDate"></div>
+            <div class="popup-content" id="popupContent"></div>
+            <button class="popup-close" id="popupClose">关闭</button>
+        </div>
+
+        <div class="calendar-empty" id="calendarEmpty" style="display:none;">
+            <div class="icon">🌱</div>
+            <p>这里还空空的</p>
+            <p class="sub">但没关系，慢慢来</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    导入页
+    ============================================================ -->
+    <div class="page" id="importPage">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <button id="backFromImportBtn" style="background:none;border:none;font-size:16px;cursor:pointer;color:#b5a89a;">←</button>
+            <span style="font-size:13px;font-weight:200;letter-spacing:4px;color:#2d2a24;">迁移</span>
+        </div>
+        <div class="page-desc">
+            从其他平台导出你的数据，上传到这里。
+            <br /><span style="font-size:7px;color:#d5cbc2;letter-spacing:1px;">微信 · 微博 · 抖音 · 小红书 · QQ空间 · B站 · 网易云</span>
+        </div>
+        <div class="import-platform-list">
+            <div class="import-platform-item"><div class="left"><span class="emoji">💬</span><div><div class="name">微信朋友圈</div><div class="status">需从微信电脑版导出</div></div></div><button class="btn-import">导入</button></div>
+            <div class="import-platform-item"><div class="left"><span class="emoji">📱</span><div><div class="name">微博</div><div class="status">设置 → 数据导出</div></div></div><button class="btn-import">导入</button></div>
+            <div class="import-platform-item"><div class="left"><span class="emoji">🎵</span><div><div class="name">抖音</div><div class="status">我 → 设置 → 下载我的数据</div></div></div><button class="btn-import">导入</button></div>
+            <div class="import-platform-item"><div class="left"><span class="emoji">📕</span><div><div class="name">小红书</div><div class="status">设置 → 数据导出</div></div></div><button class="btn-import">导入</button></div>
+            <div class="import-platform-item"><div class="left"><span class="emoji">🐧</span><div><div class="name">QQ空间</div><div class="status">日志/相册导出</div></div></div><button class="btn-import">导入</button></div>
+            <div class="import-platform-item"><div class="left"><span class="emoji">📺</span><div><div class="name">B站</div><div class="status">API 对接中</div></div></div><button class="btn-import" style="opacity:0.3;cursor:not-allowed;">即将上线</button></div>
+        </div>
+        <div class="import-upload-area">
+            <div class="icon">📂</div>
+            <p>或直接上传数据包</p>
+            <div class="sub">支持 .zip / .html / .json</div>
+            <button class="btn-choose-file" id="importFileBtn">选择文件</button>
+            <input type="file" id="importFileInput" accept=".zip,.html,.json" />
+            <div id="importFileStatus" style="margin-top:4px;font-size:8px;color:#d5cbc2;"></div>
+        </div>
+        <div class="backup-actions">
+            <button id="exportBackupBtn">导出我的备份</button>
+            <button id="restoreBackupBtn">恢复备份</button>
+        </div>
+        <div class="backup-note">V0.2 的数据只保存在当前浏览器。建议偶尔导出一份 JSON，换手机或清理浏览器前尤其要备份。</div>
+        <input type="file" id="restoreBackupInput" accept=".json,application/json" style="display:none;" />
+    </div>
+
+    <!-- ============================================================
+    底部导航
+    ============================================================ -->
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <button class="nav-item" id="navPublishBtn">
+            <span class="icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M14 6v16M6 14h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M20 8 Q22 8 21 10 Q20 12 18 10 Q20 8 20 8Z" stroke="#9db5a0" stroke-width="1.2" fill="#9db5a0" opacity="0.6"/>
+                    <path d="M21 7 Q23 7 22 9 Q21 11 19 9" stroke="#9db5a0" stroke-width="1.2" fill="none" opacity="0.5"/>
+                    <path d="M19 6 Q21 6 20 8" stroke="#9db5a0" stroke-width="1" fill="none" opacity="0.4"/>
+                    <path d="M20 8 L18 11" stroke="#9db5a0" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                </svg>
+            </span>
+            记录
+            <span class="badge"></span>
+        </button>
+
+        <button class="nav-item active" data-page="narrativePage" id="navNarrativeBtn">
+            <span class="icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2.2" />
+                    <circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="2" />
+                    <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="14" cy="14" r="2.2" stroke="currentColor" stroke-width="2" />
+                    <circle cx="14" cy="14" r="1" fill="currentColor" opacity="0.3" stroke="none" />
+                </svg>
+            </span>
+            年轮
+        </button>
+
+        <button class="nav-item" data-page="importPage" id="navImportBtn">
+            <span class="icon">
+                <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M20 12c0-3-2.5-5.5-5.5-5.5S9 9 9 12c-2.5 0-4 2-4 4s1.5 4 4 4h11c2.5 0 4-1.5 4-4s-1.5-4-4-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16v2M16 16v2M14 17v2" stroke="#c8d0d6" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M11 14c1-0.5 3-0.5 4 0c1 0.5 2 0.5 3 0" stroke="#c8d0d6" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+                    <path d="M10 14c1-1 4-1 5 0c1 1 3 1 4 0" stroke="#d5dde3" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+                </svg>
+            </span>
+            迁移
+        </button>
+    </div>
+
+    <!-- ============================================================
+    发布弹窗
+    ============================================================ -->
+    <div id="publishOverlay">
+        <div class="publish-sheet">
+            <div class="handle"></div>
+            <div class="sheet-title">记一笔</div>
+            <div class="type-selector">
+                <button class="active" data-type="text">📝 文字</button>
+                <button data-type="image">🖼️ 图片</button>
+                <button data-type="link">🔗 链接</button>
+            </div>
+            <div class="publish-date-row">
+                <label>发生在</label>
+                <input type="datetime-local" id="publishDateInput" />
+            </div>
+            <textarea id="publishContent" placeholder="今天想记点什么？"></textarea>
+            <div class="image-preview" id="publishImagePreview"></div>
+            <div class="actions">
+                <button class="btn-upload" id="publishUploadBtn">📎 添加图片</button>
+                <button class="btn-submit" id="publishSubmitBtn">保存</button>
+                <button class="btn-close-publish" id="publishCloseBtn">取消</button>
+            </div>
+            <input type="file" id="publishFileInput" accept="image/*" multiple style="display:none;" />
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="page-footer">· 随时回来坐坐 ·</div>
+
+</div>
+
+<script>
+    // ============================================================
+    //  数据层
+    // ============================================================
+    const state = {
+        isLoggedIn: false,
+        currentUser: null,
+        memories: [],
+        selectedImages: [],
+        publishType: 'text',
+        editingId: null,
+        currentYear: new Date().getFullYear(),
+        currentMonth: new Date().getMonth(),
+        selectedDate: null
+    };
+
+    const STORAGE_PREFIX = 'dirtpark:v0.2:';
+    function storageKey(phone) { return STORAGE_PREFIX + 'memories:' + phone; }
+    function loadMemories(phone) {
+        try {
+            const raw = localStorage.getItem(storageKey(phone));
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            console.warn('读取本地记忆失败', e);
+            return [];
+        }
+    }
+    function persistMemories() {
+        if (!state.currentUser) return;
+        try {
+            localStorage.setItem(storageKey(state.currentUser), JSON.stringify(state.memories));
+        } catch (e) {
+            alert('保存失败：浏览器本地空间可能不足。请先导出备份，或减少图片数量。');
+            throw e;
+        }
+    }
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function toLocalInputValue(date = new Date()) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+    function normalizeDateInput(value) { return value ? value.replace('T', ' ') : new Date().toISOString().replace('T',' ').slice(0,16); }
+    function compressImage(file, maxSide = 1280, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = reject;
+            reader.onload = e => {
+                const img = new Image();
+                img.onerror = reject;
+                img.onload = () => {
+                    let { width, height } = img;
+                    const scale = Math.min(1, maxSide / Math.max(width, height));
+                    width = Math.max(1, Math.round(width * scale));
+                    height = Math.max(1, Math.round(height * scale));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width; canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // ============================================================
+    //  工具函数
+    // ============================================================
+    function generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+    }
+    function getTypeLabel(type) {
+        const map = { text:'📝 文字', image:'🖼️ 图片', link:'🔗 链接' };
+        return map[type] || '📝 文字';
+    }
+    function formatDateShort(dateStr) {
+        const d = new Date(dateStr);
+        return `${d.getMonth()+1}月${d.getDate()}日`;
+    }
+
+    // ============================================================
+    //  获取某个月有记忆的日期列表
+    // ============================================================
+    function getMemoryDays(year, month) {
+        const days = {};
+        state.memories.forEach(m => {
+            const d = new Date(m.date);
+            if (d.getFullYear() === year && d.getMonth() === month) {
+                const day = d.getDate();
+                if (!days[day]) days[day] = [];
+                days[day].push(m);
+            }
+        });
+        return days;
+    }
+
+    // ============================================================
+    //  渲染月历
+    // ============================================================
+    function renderCalendar(year, month) {
+        const container = document.getElementById('calendarContainer');
+        const empty = document.getElementById('calendarEmpty');
+
+        if (state.memories.length === 0) {
+            container.innerHTML = '';
+            empty.style.display = 'block';
+            document.getElementById('statTotal').textContent = '0';
+            document.getElementById('statYears').textContent = '0';
+            document.getElementById('statMonths').textContent = '0';
+            return;
+        }
+        empty.style.display = 'none';
+
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+        const memoryDays = getMemoryDays(year, month);
+        const colorClasses = ['gray1', 'gray2', 'gray3'];
+
+        let html = '';
+
+        html += `
+                <div class="calendar-header">
+                    <span class="year">${year}</span>
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)">
+                            <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <span class="month">${monthNames[month]}</span>
+                        <button onclick="changeMonth(1)">
+                            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+        html += `<div class="week-row">`;
+        weekDays.forEach((d, i) => {
+            const cls = (i === 0 || i === 6) ? 'week-day weekend' : 'week-day';
+            html += `<span class="${cls}">${d}</span>`;
+        });
+        html += `</div>`;
+
+        html += `<div class="days-grid">`;
+
+        const prevMonthStart = daysInPrevMonth - firstDay + 1;
+        for (let i = prevMonthStart; i <= daysInPrevMonth; i++) {
+            html += `<div class="day-cell other-month"><span class="day-number">${i}</span></div>`;
+        }
+
+        const today = new Date();
+        for (let d = 1; d <= daysInMonth; d++) {
+            const hasMem = memoryDays[d] && memoryDays[d].length > 0;
+            const isToday = (year === today.getFullYear() && month === today.getMonth() && d === today.getDate());
+            let cls = 'day-cell';
+            if (isToday) cls += ' today';
+            if (hasMem) cls += ' has-memory';
+
+            let festival = '';
+            if (month === 10 && d === 1) { festival = '万圣节';
+                cls += ' special'; }
+            if (month === 10 && d === 28) { festival = '感恩节';
+                cls += ' special'; }
+            if (year === 2024 && month === 10 && d === 3) { festival = '外婆';
+                cls += ' special'; }
+
+            let dotColorClass = '';
+            if (hasMem) {
+                const colorIndex = (d % 3);
+                dotColorClass = colorClasses[colorIndex];
+                if (memoryDays[d].length > 1) {
+                    dotColorClass = 'multiple';
+                }
+            }
+            const dotHtml = hasMem ? `<span class="dot ${dotColorClass}"></span>` : '';
+            const festivalHtml = festival ? `<span class="festival-label">${festival}</span>` : '';
+
+            html += `
+                    <div class="${cls}" data-day="${d}" onclick="selectDay(${year}, ${month}, ${d})">
+                        <span class="day-number">${d}</span>
+                        ${dotHtml}
+                        ${festivalHtml}
+                    </div>
+                `;
+        }
+
+        const totalCells = firstDay + daysInMonth;
+        const remaining = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= remaining; i++) {
+            html += `<div class="day-cell other-month"><span class="day-number">${i}</span></div>`;
+        }
+
+        html += `</div>`;
+
+        const festivals = [];
+        if (month === 10 && memoryDays[1]) festivals.push('万圣节');
+        if (month === 10 && memoryDays[28]) festivals.push('感恩节');
+        if (year === 2024 && month === 10 && memoryDays[3]) festivals.push('外婆');
+        const festivalNotes = festivals.length > 0 ? festivals.map(f => `<span class="note special">${f}</span>`).join('') :
+        '';
+
+        html += `
+                <div class="calendar-footer">
+                    <span class="note">${festivalNotes}</span>
+                </div>
+            `;
+
+        container.innerHTML = html;
+
+        const allYears = new Set(state.memories.map(m => new Date(m.date).getFullYear()));
+        const allMonths = new Set(state.memories.map(m => `${new Date(m.date).getFullYear()}-${new Date(m.date).getMonth()}`));
+        document.getElementById('statTotal').textContent = state.memories.length;
+        document.getElementById('statYears').textContent = allYears.size;
+        document.getElementById('statMonths').textContent = allMonths.size;
+    }
+
+    // ============================================================
+    //  月份切换
+    // ============================================================
+    function changeMonth(delta) {
+        state.currentMonth += delta;
+        if (state.currentMonth < 0) {
+            state.currentMonth = 11;
+            state.currentYear -= 1;
+        } else if (state.currentMonth > 11) {
+            state.currentMonth = 0;
+            state.currentYear += 1;
+        }
+        document.getElementById('dayDetailPopup').classList.remove('active');
+        renderCalendar(state.currentYear, state.currentMonth);
+    }
+    window.changeMonth = changeMonth;
+
+    // ============================================================
+    //  选择日期
+    // ============================================================
+    function selectDay(year, month, day) {
+        const memoryDays = getMemoryDays(year, month);
+        const memories = memoryDays[day] || [];
+
+        const popup = document.getElementById('dayDetailPopup');
+        const popupDate = document.getElementById('popupDate');
+        const popupContent = document.getElementById('popupContent');
+
+        if (memories.length === 0) {
+            popupDate.textContent = `${year}年${month+1}月${day}日`;
+            popupContent.innerHTML = `<span style="color:#d5cbc2;">今天没有记录 ✦</span>`;
+            popup.classList.add('active');
+            return;
+        }
+
+        popupDate.textContent = `${year}年${month+1}月${day}日 · ${memories.length}段`;
+        let contentHtml = '';
+        memories.forEach(m => {
+            const sourceTag = m.source && m.source !== '手动记录' ? `<span class="source-tag">${escapeHtml(m.source)}</span>` :
+            '';
+            let imagesHtml = '';
+            if (m.images && m.images.length > 0) {
+                imagesHtml = `<div class="popup-images">`;
+                m.images.slice(0, 4).forEach(img => {
+                    imagesHtml += `<img src="${img}" alt="记忆图片" />`;
+                });
+                if (m.images.length > 4) {
+                    imagesHtml += `<span style="font-size:8px;color:#d5cbc2;">+${m.images.length-4}</span>`;
+                }
+                imagesHtml += `</div>`;
+            }
+            contentHtml += `
+                    <div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eeebe6;">
+                        <div style="font-size:10px;color:#b5a89a;margin-bottom:2px;letter-spacing:1px;">${formatDateShort(m.date)}</div>
+                        <div>${escapeHtml(m.content)} ${sourceTag}</div>
+                        ${imagesHtml}
+                        <div style="font-size:7px;color:#d5cbc2;margin-top:2px;letter-spacing:1px;">${getTypeLabel(m.type)}</div>
+                        <div class="memory-actions">
+                            <button onclick="editMemory('${m.id}')">编辑</button>
+                            <button onclick="deleteMemory('${m.id}')">删除</button>
+                        </div>
+                    </div>
+                `;
+        });
+        popupContent.innerHTML = contentHtml;
+        popup.classList.add('active');
+
+        document.querySelectorAll('.day-cell').forEach(el => el.classList.remove('selected'));
+        document.querySelectorAll('.day-cell').forEach(el => {
+            if (parseInt(el.dataset.day) === day) {
+                el.classList.add('selected');
+            }
+        });
+    }
+    window.selectDay = selectDay;
+
+    document.getElementById('popupClose').addEventListener('click', function() {
+        document.getElementById('dayDetailPopup').classList.remove('active');
+    });
+    document.addEventListener('click', function(e) {
+        const popup = document.getElementById('dayDetailPopup');
+        if (popup.classList.contains('active') && !popup.contains(e.target) && !e.target.closest('.day-cell')) {
+            popup.classList.remove('active');
+        }
+    });
+
+    // ============================================================
+    //  页面切换
+    // ============================================================
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.page === pageId);
+        });
+        if (pageId === 'narrativePage') {
+            renderCalendar(state.currentYear, state.currentMonth);
+        }
+    }
+
+    // ============================================================
+    //  登录
+    // ============================================================
+    let codeTimer = null,
+        codeCountdown = 0;
+    document.getElementById('getCodeBtn').addEventListener('click', function() {
+        const phone = document.getElementById('phoneInput').value.trim();
+        if (phone.length < 11) { alert('请输入正确的手机号'); return; }
+        if (codeCountdown > 0) return;
+        alert(`验证码已发送至 ${phone}（测试统一为 123456）`);
+        codeCountdown = 60;
+        this.disabled = true;
+        this.textContent = '60s';
+        codeTimer = setInterval(() => {
+            codeCountdown--;
+            if (codeCountdown <= 0) {
+                clearInterval(codeTimer);
+                this.disabled = false;
+                this.textContent = '获取验证码';
+            } else {
+                this.textContent = `${codeCountdown}s`;
+            }
+        }, 1000);
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', function() {
+        const phone = document.getElementById('phoneInput').value.trim();
+        const code = document.getElementById('codeInput').value.trim();
+        if (phone.length < 11) { alert('请输入正确的手机号'); return; }
+        if (code !== '123456') { alert('验证码错误（内测统一为 123456）'); return; }
+        state.isLoggedIn = true;
+        state.currentUser = phone;
+        state.memories = loadMemories(phone);
+        localStorage.setItem(STORAGE_PREFIX + 'lastUser', phone);
+        document.getElementById('loginPage').classList.remove('active');
+        document.getElementById('narrativePage').classList.add('active');
+        document.getElementById('bottomNav').style.display = 'flex';
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.page === 'narrativePage');
+        });
+
+        if (state.memories.length > 0) {
+            const latest = state.memories.reduce((a, b) => new Date(a.date) > new Date(b.date) ? a : b);
+            const d = new Date(latest.date);
+            state.currentYear = d.getFullYear();
+            state.currentMonth = d.getMonth();
+        }
+        renderCalendar(state.currentYear, state.currentMonth);
+    });
+    document.getElementById('codeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    // ============================================================
+    //  底部导航事件
+    // ============================================================
+    document.getElementById('navPublishBtn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        prepareNewPublish();
+        document.getElementById('publishOverlay').classList.add('active');
+    });
+    document.getElementById('navNarrativeBtn').addEventListener('click', function() {
+        showPage('narrativePage');
+    });
+    document.getElementById('navImportBtn').addEventListener('click', function() {
+        showPage('importPage');
+    });
+    document.getElementById('goToImportFromNarrative').addEventListener('click', () => {
+        showPage('importPage');
+    });
+    document.getElementById('backFromImportBtn').addEventListener('click', () => {
+        showPage('narrativePage');
+    });
+
+    // ============================================================
+    //  发布功能
+    // ============================================================
+    const overlay = document.getElementById('publishOverlay');
+    const closePublishBtn = document.getElementById('publishCloseBtn');
+    const submitPublishBtn = document.getElementById('publishSubmitBtn');
+    const contentInput = document.getElementById('publishContent');
+    const fileInput = document.getElementById('publishFileInput');
+    const uploadBtn = document.getElementById('publishUploadBtn');
+    const previewArea = document.getElementById('publishImagePreview');
+    const publishDateInput = document.getElementById('publishDateInput');
+
+    function prepareNewPublish() {
+        state.editingId = null;
+        publishDateInput.value = toLocalInputValue(new Date());
+        submitPublishBtn.textContent = '保存';
+    }
+    prepareNewPublish();
+
+    document.querySelectorAll('.type-selector button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.type-selector button').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            state.publishType = this.dataset.type;
+            if (state.publishType === 'link') {
+                contentInput.placeholder = '粘贴链接地址…';
+            } else if (state.publishType === 'image') {
+                contentInput.placeholder = '为这张图片写一句话…（可选）';
+            } else {
+                contentInput.placeholder = '今天想记点什么？';
+            }
+        });
+    });
+
+    function closePublish() {
+        overlay.classList.remove('active');
+        contentInput.value = '';
+        previewArea.innerHTML = '';
+        state.selectedImages = [];
+        fileInput.value = '';
+        contentInput.placeholder = '今天想记点什么？';
+        document.querySelectorAll('.type-selector button').forEach((b, i) => {
+            b.classList.toggle('active', i === 0);
+        });
+        state.publishType = 'text';
+        state.editingId = null;
+        publishDateInput.value = toLocalInputValue(new Date());
+    }
+    closePublishBtn.addEventListener('click', closePublish);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closePublish();
+    });
+    uploadBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', function() {
+        const files = Array.from(this.files);
+        if (files.length === 0) return;
+        const total = state.selectedImages.length + files.length;
+        if (total > 3) { alert('V0.2 为了本地存储稳定，暂时最多上传3张图片'); return; }
+        files.forEach(file => {
+            if (file.size > 6 * 1024 * 1024) { alert(`图片 ${file.name} 超过6MB，请压缩后上传`); return; }
+            state.selectedImages.push(file);
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                previewArea.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+        this.value = '';
+    });
+    submitPublishBtn.addEventListener('click', async function() {
+        const content = contentInput.value.trim();
+        if (!content && state.selectedImages.length === 0) { alert('写点什么吧'); return; }
+        if (!publishDateInput.value) { alert('请选择这段记忆发生的时间'); return; }
+
+        this.disabled = true;
+        const oldText = this.textContent;
+        this.textContent = '保存中…';
+        try {
+            const images = [];
+            for (const file of state.selectedImages) images.push(await compressImage(file));
+
+            if (state.editingId) {
+                const target = state.memories.find(m => m.id === state.editingId);
+                if (target) {
+                    target.type = state.publishType;
+                    target.content = content;
+                    if (images.length) target.images = images;
+                    target.date = normalizeDateInput(publishDateInput.value);
+                    target.source = target.source || '手动记录';
+                    target.updatedAt = Date.now();
+                }
+            } else {
+                state.memories.push({
+                    id: generateId(),
+                    type: state.publishType,
+                    content,
+                    images,
+                    date: normalizeDateInput(publishDateInput.value),
+                    source: '手动记录',
+                    createdAt: Date.now()
+                });
+            }
+            persistMemories();
+            const d = new Date(normalizeDateInput(publishDateInput.value));
+            state.currentYear = d.getFullYear();
+            state.currentMonth = d.getMonth();
+            renderCalendar(state.currentYear, state.currentMonth);
+            closePublish();
+            this.textContent = '✓';
+            setTimeout(() => { this.textContent = '保存'; }, 800);
+        } catch (e) {
+            console.error(e);
+            this.textContent = oldText;
+        } finally {
+            this.disabled = false;
+        }
+    });
+
+    function editMemory(id) {
+        const m = state.memories.find(x => x.id === id);
+        if (!m) return;
+        state.editingId = id;
+        state.publishType = m.type || 'text';
+        contentInput.value = m.content || '';
+        const raw = (m.date || '').replace(' ', 'T').slice(0,16);
+        publishDateInput.value = raw || toLocalInputValue(new Date());
+        previewArea.innerHTML = '';
+        (m.images || []).forEach(src => {
+            const img = document.createElement('img'); img.src = src; previewArea.appendChild(img);
+        });
+        state.selectedImages = [];
+        document.querySelectorAll('.type-selector button').forEach(b => b.classList.toggle('active', b.dataset.type === state.publishType));
+        submitPublishBtn.textContent = '保存修改';
+        document.getElementById('dayDetailPopup').classList.remove('active');
+        overlay.classList.add('active');
+    }
+    function deleteMemory(id) {
+        const m = state.memories.find(x => x.id === id);
+        if (!m || !confirm('确定删除这段记忆吗？')) return;
+        state.memories = state.memories.filter(x => x.id !== id);
+        persistMemories();
+        document.getElementById('dayDetailPopup').classList.remove('active');
+        renderCalendar(state.currentYear, state.currentMonth);
+    }
+    window.editMemory = editMemory;
+    window.deleteMemory = deleteMemory;
+
+
+    // ============================================================
+    //  导入功能
+    // ============================================================
+    document.getElementById('importFileBtn').addEventListener('click', function() {
+        document.getElementById('importFileInput').click();
+    });
+    document.getElementById('importFileInput').addEventListener('change', async function() {
+        const file = this.files[0];
+        if (!file) return;
+        const status = document.getElementById('importFileStatus');
+        status.textContent = `已选择: ${file.name} (${(file.size/1024).toFixed(0)}KB)`;
+        if (file.name.toLowerCase().endsWith('.json')) {
+            try {
+                const data = JSON.parse(await file.text());
+                const incoming = Array.isArray(data) ? data : data.memories;
+                if (!Array.isArray(incoming)) throw new Error('not memories');
+                const normalized = incoming.filter(x => x && (x.content || x.text)).map(x => ({
+                    id: x.id || generateId(), type: x.type || 'text', content: String(x.content || x.text || ''),
+                    images: Array.isArray(x.images) ? x.images : [], date: x.date || normalizeDateInput(toLocalInputValue(new Date())),
+                    source: x.source || 'JSON导入', createdAt: x.createdAt || Date.now()
+                }));
+                const byId = new Map(state.memories.map(m => [m.id, m]));
+                normalized.forEach(m => byId.set(m.id, m));
+                state.memories = [...byId.values()];
+                persistMemories();
+                status.textContent = `✓ 已导入 ${normalized.length} 条记录`;
+                renderCalendar(state.currentYear, state.currentMonth);
+            } catch (e) {
+                status.textContent = '这个 JSON 目前无法识别';
+            }
+        } else {
+            status.textContent = 'V0.2 已收到文件，但平台数据解析器还未上线';
+        }
+        this.value = '';
+    });
+
+    function exportBackup() {
+        const payload = { app:'dirt-park', version:'0.2', user:state.currentUser, exportedAt:new Date().toISOString(), memories:state.memories };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const day = new Date().toISOString().slice(0,10);
+        a.href = url; a.download = `泥土公园备份-${day}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+    document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+    document.getElementById('restoreBackupBtn').addEventListener('click', () => document.getElementById('restoreBackupInput').click());
+    document.getElementById('restoreBackupInput').addEventListener('change', async function() {
+        const file = this.files[0]; if (!file) return;
+        try {
+            const data = JSON.parse(await file.text());
+            if (!Array.isArray(data.memories)) throw new Error('invalid backup');
+            if (!confirm(`备份中有 ${data.memories.length} 条记录。确定用它恢复当前泥土公园吗？`)) return;
+            state.memories = data.memories;
+            persistMemories();
+            if (state.memories.length) {
+                const latest = state.memories.reduce((a,b)=>new Date(a.date)>new Date(b.date)?a:b);
+                const d = new Date(latest.date); state.currentYear=d.getFullYear(); state.currentMonth=d.getMonth();
+            }
+            renderCalendar(state.currentYear, state.currentMonth);
+            document.getElementById('importFileStatus').textContent = `✓ 已恢复 ${state.memories.length} 条记录`;
+        } catch(e) { alert('这不是可识别的泥土公园备份。'); }
+        this.value='';
+    });
+
+    document.querySelectorAll('.import-platform-item .btn-import').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (this.style.opacity === '0.3' || this.textContent === '即将上线') {
+                alert('此功能开发中，敬请期待 🚀');
+                return;
+            }
+            const platform = this.closest('.import-platform-item').querySelector('.name').textContent;
+            alert(`📥 ${platform} 数据导入功能\n\n请先在 ${platform} 导出数据，然后在上方上传。`);
+        });
+    });
+
+    console.log('🌿 泥土公园 · 已加载');
+    console.log('📦 当前记录数:', state.memories.length);
+    console.log('🔑 登录验证码: 123456');
+</script>
+
+</body>
+</html>
